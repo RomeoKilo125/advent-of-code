@@ -1,0 +1,24 @@
+{
+  "name": "advent-of-code",
+  "version": "1.0.0",
+  "description": "I've never completed advent of code. So lets start with this year and then go to the past.",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RomeoKilo125/advent-of-code.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/RomeoKilo125/advent-of-code/issues"
+  },
+  "homepage": "https://github.com/RomeoKilo125/advent-of-code#readme",
+  "devDependencies": {
+    "standard": "^17.1.2"
+  }
+}
