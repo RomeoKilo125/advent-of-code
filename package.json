@@ -17,8 +17,5 @@
   "bugs": {
     "url": "https://github.com/RomeoKilo125/advent-of-code/issues"
   },
-  "homepage": "https://github.com/RomeoKilo125/advent-of-code#readme",
-  "devDependencies": {
-    "standard": "^17.1.2"
-  }
+  "homepage": "https://github.com/RomeoKilo125/advent-of-code#readme"
 }
