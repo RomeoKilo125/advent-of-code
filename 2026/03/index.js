@@ -2,7 +2,28 @@
 
 export function detectArtificialForest (input) {
   if (!input) throw new Error('Please provide the map')
-  return 0
+  const coords = getTreeCoords(input)
+  let squares = 0
+  coords.forEach((tree, i, forest) => {
+    squares += findSquares(tree, forest)
+  })
+  return squares
+}
+
+export function findSquares (tree, forest) {
+  let squareCount = 0
+  const [x, y] = tree.split(',')
+  const rowTrees = forest.filter((elt) => {
+    const coords = elt.split(',')
+    return coords[0] === x && coords[1] !== y
+  })
+  rowTrees.forEach((tree) => {
+    const tree2 = tree.split(',')
+    const tree3 = forest.find((elt) => elt === `${tree2[1]},${y}`)
+    const tree4 = forest.find((elt) => elt === `${tree2[1]},${tree2[1]}`)
+    if (tree3 && tree4) squareCount++
+  })
+  return squareCount
 }
 
 export function parseForest (input) {
@@ -19,7 +40,7 @@ export function getTreeCoords (input) {
     })
     return newRow
   })
-  const coords = labeledGrid.flat().filter((elt) => elt)
+  const coords = labeledGrid.flat().filter((elt) => elt).map((elt) => elt.join())
   return coords
 }
 // console.log('Scanning for Artificial Forest:', Day03.detectArtificialForest(treeMap))

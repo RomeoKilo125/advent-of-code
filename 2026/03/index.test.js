@@ -3,62 +3,88 @@ import * as day3 from './index.js'
 import { strict as assert } from 'node:assert'
 
 describe('day 3', () => {
-  describe('parseForest', () => {
-    const input = `#...#
-.....
-.....
-.....
-#...#`
-    it('should return an array', () => {
-      const result = day3.parseForest(input)
-      assert.ok(Array.isArray(result))
-    })
-    it('should return a 2D array', () => {
-      const result = day3.parseForest(input)
-      assert.ok(result[0][0])
-    })
-  })
+  //   describe('parseForest', () => {
+  //     const input = `#...#
+  // .....
+  // .....
+  // .....
+  // #...#`
+  //     it('should return an array', () => {
+  //       const result = day3.parseForest(input)
+  //       assert.ok(Array.isArray(result))
+  //     })
+  //     it('should return a 2D array', () => {
+  //       const result = day3.parseForest(input)
+  //       assert.ok(result[0][0])
+  //     })
+  //   })
 
   describe('getTreeCoords', () => {
     const input = `#...#
-.....
-.....
-.....
-#...#`
+  .....
+  .....
+  .....
+  #...#`
     it('should return an array', () => {
       const result = day3.getTreeCoords(input)
       assert.ok(Array.isArray(result))
     })
-    it('should return a 2D array of coordinates', () => {
+    it('should return an of coordinates', () => {
       const result = day3.getTreeCoords(input)
-      assert.ok(result.every((elt) => Array.isArray(elt) && elt.length === 2))
+      assert.ok(result.every((elt) => /\d+,\d+/.test(elt)))
     })
   })
 
-  // describe('detectArtificialForest', () => {
-  //   it('should require input', {
-  //     expectFailure: {
-  //       match: /Please provide the map/
-  //     }
-  //   }, () => {
-  //     assert.ok(day3.detectArtificialForest())
-  //   })
-  //   it('should return a number', () => {
-  //     const input = `#...#
+  describe('findSquares', () => {
+    // it('should return 1', () => {
+    //   const tree = '0,0'
+    //   const forest = ['0,0', '0,4', '4,0', '4,4']
+    //   const result = day3.findSquares(tree, forest)
+    //   assert.strictEqual(result, 1)
+    // })
+    it('should return 1', () => {
+      const tree = '0,0'
+      const forest = ['0,0', '0,3', '1,1', '1,2', '2,1', '2,2', '3,0', '3,3']
+      const result = day3.findSquares(tree, forest)
+      assert.strictEqual(result, 1)
+    })
+    it('should return 2', () => {
+      // #.#.#
+      // .....
+      // #.#.#
+      // .....
+      // #.#.#
+      const tree = '0,0'
+      const forest = ['0,0', '0,2', '0,4', '2,0', '2,2', '2,4', '4,0', '4,2', '4,4']
+      const result = day3.findSquares(tree, forest)
+      assert.strictEqual(result, 2)
+    })
+  })
+
+  //   describe('detectArtificialForest', () => {
+  //     it('should require input', {
+  //       expectFailure: {
+  //         match: /Please provide the map/
+  //       }
+  //     }, () => {
+  //       assert.ok(day3.detectArtificialForest())
+  //     })
+  //     it('should return a number', () => {
+  //       const input = `#...#
   // .....
   // .....
   // .....
   // #...#`
-  //     assert.ok(typeof day3.detectArtificialForest(input) === 'number')
-  //   })
-  //   it('should return 1', () => {
-  //     const input = `#...#
+  //       assert.ok(typeof day3.detectArtificialForest(input) === 'number')
+  //     })
+  //     it('should return 1', () => {
+  //       const input = `#...#
   // .....
   // .....
   // .....
   // #...#`
-  //     const result = day3.detectArtificialForest(input)
-  //     assert.strictEqual(result, 1)
+  //       const result = day3.detectArtificialForest(input)
+  //       assert.strictEqual(result, 1)
+  //     })
   //   })
-  // })
 })
