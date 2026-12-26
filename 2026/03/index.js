@@ -1,21 +1,25 @@
 // import { treeMap } from './input.js'
 
-function detectArtificialForest (input) {
-  const grid = input.split('\n').map((row) => row.split(''))
-  const treeCoords = getTreeCoords(grid)
+export function detectArtificialForest (input) {
+  if (!input) throw new Error('Please provide the map')
   return 0
 }
 
-function getTreeCoords (grid) {
-  return grid.map((row) => {
-    row.filter((space) => {
-      if (space === '.') return false
+export function parseForest (input) {
+  return input.split('\n').map((row) => row.split(''))
+
+}
+
+export function getTreeCoords (input) {
+  const grid = parseForest(input)
+  const labeledGrid = grid.map((row, i) => {
+    const newRow = row.map((space, j) => {
+      if (space === '#') return [i, j]
+      return ''
     })
+    return newRow
   })
+  const coords = labeledGrid.flat().filter((elt) => elt)
+  return coords
 }
 // console.log('Scanning for Artificial Forest:', Day03.detectArtificialForest(treeMap))
-
-export {
-  detectArtificialForest,
-  getTreeCoords
-}
