@@ -4,6 +4,11 @@ export function detectArtificialForest (input) {
   if (!input) throw new Error('Please provide the map')
   const trees = getTreeCoords(input)
   let squares = 0
+  squares += findGridAlignedSquares(trees, squares)
+  return squares
+}
+
+function findGridAlignedSquares (trees, squares) {
   trees.forEach((tree, i, forest) => {
     const treeSquares = findSquares(tree, forest)
     squares += treeSquares
