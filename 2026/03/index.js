@@ -16,11 +16,12 @@ export function findSquares (tree1, forest) {
   for (let tree2 of rowTrees) {
     const tree3 = [tree2[1], tree1[1]]
     const tree4 = [tree2[1], tree2[1]]
-    if (forest.find(
-      (tree) => tree.join() === tree3.join()) &&
+    if (
+      tree2[1] > tree1[0] &&
       forest.find(
-        (tree) => tree.join() === tree4.join()
-      )
+        (tree) => tree.join() === tree3.join()) &&
+      forest.find(
+        (tree) => tree.join() === tree4.join())
     ) squareCount++
   }
   return squareCount

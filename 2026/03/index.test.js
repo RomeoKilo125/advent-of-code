@@ -55,26 +55,26 @@ describe('day 3', () => {
   })
 
   describe('detectArtificialForest', () => {
-    // it('should require input', {
-    //   expectFailure: {
-    //     match: /Please provide the map/
-    //   }
-    // }, () => {
-    //   assert.ok(day3.detectArtificialForest())
-    // })
-    // it('should return a number', () => {
-    //   const input = '#...#\n.....\n.....\n.....\n#...#'
-    //   assert.ok(typeof day3.detectArtificialForest(input) === 'number')
-    // })
+    it('should require input', {
+      expectFailure: {
+        match: /Please provide the map/
+      }
+    }, () => {
+      assert.ok(day3.detectArtificialForest())
+    })
+    it('should return a number', () => {
+      const input = '#...#\n.....\n.....\n.....\n#...#'
+      assert.ok(typeof day3.detectArtificialForest(input) === 'number')
+    })
     it('should return 1', () => {
       const input = '#...#\n.....\n.....\n.....\n#...#'
       const result = day3.detectArtificialForest(input)
       assert.strictEqual(result, 1)
     })
-    // it('should return 5', () => {
-    //   const input = '#.#.#\n.....\n#.#.#\n.....\n#.#.#'
-    //   const result = day3.detectArtificialForest(input)
-    //   assert.strictEqual(result, 5)
-    // })
+    it('should return 5', () => {
+      const input = '#.#.#\n.....\n#.#.#\n.....\n#.#.#'
+      const result = day3.detectArtificialForest(input)
+      assert.strictEqual(result, 5)
+    })
   })
 })
