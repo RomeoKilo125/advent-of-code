@@ -1,4 +1,4 @@
-import { treeMap } from './input.js'
+// import { treeMap } from './input.js'
 
 export function detectArtificialForest (input) {
   if (!input) throw new Error('Please provide the map')
@@ -10,20 +10,26 @@ export function detectArtificialForest (input) {
   return squares
 }
 
-export function findSquares (tree, forest) {
+export function findSquares (tree1, forest) {
   let squareCount = 0
-  const [x, y] = tree.split(',')
-  const rowTrees = forest.filter((elt) => {
-    const coords = elt.split(',')
-    return coords[0] === x && coords[1] > y
-  })
-  rowTrees.forEach((tree) => {
-    const tree2 = tree.split(',')
-    const tree3 = forest.find((elt) => elt.split(',')[0] > x && elt === `${tree2[1]},${y}`)
-    const tree4 = forest.find((elt) => elt.split(',')[0] > x && elt === `${tree2[1]},${tree2[1]}`)
-    if (tree3 && tree4) squareCount++
-  })
+  const rowTrees = getRowTrees(tree1, forest)
+  for (let tree2 of rowTrees) {
+    const tree3 = [tree2[1], tree1[1]]
+    const tree4 = [tree2[1], tree2[1]]
+    if (forest.find(
+      (tree) => tree.join() === tree3.join()) &&
+      forest.find(
+        (tree) => tree.join() === tree4.join()
+      )
+    ) squareCount++
+  }
   return squareCount
+}
+
+function getRowTrees (tree, forest) {
+  return forest.filter((elt) => {
+    return elt[0] === tree[0] && elt[1] > tree[1]
+  })
 }
 
 export function parseForest (input) {
@@ -40,7 +46,7 @@ export function getTreeCoords (input) {
     })
     return newRow
   })
-  const coords = labeledGrid.flat().filter((elt) => elt).map((elt) => elt.join())
+  const coords = labeledGrid.flat().filter((elt) => elt)
   return coords
 }
-console.log('Scanning for Artificial Forest:', detectArtificialForest(treeMap))
+// console.log('Scanning for Artificial Forest:', detectArtificialForest(treeMap))

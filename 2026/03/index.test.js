@@ -29,25 +29,25 @@ describe('day 3', () => {
 
   describe('findSquares', () => {
     it('should return 1', () => {
-      const tree = '0,0'
-      const forest = ['0,0', '0,4', '4,0', '4,4']
+      const tree = [0, 0]
+      const forest = [[0, 0], [0, 4], [4, 0], [4, 4]]
       const result = day3.findSquares(tree, forest)
       assert.strictEqual(result, 1)
     })
     it('should return 1', () => {
-      const tree = '0,0'
+      const tree = [0, 0]
       const forest = [[0, 0], [0, 3], [1, 1], [1, 2], [2, 1], [2, 2], [3, 0], [3, 3]]
       const result = day3.findSquares(tree, forest)
       assert.strictEqual(result, 1)
     })
     it('should return 2', () => {
-      const tree = '0,0'
+      const tree = [0, 0]
       const forest = [[0, 0], [0, 2], [0, 4], [2, 0], [2, 2], [2, 4], [4, 0], [4, 2], [4, 4]]
       const result = day3.findSquares(tree, forest)
       assert.strictEqual(result, 2)
     })
     it('should return 1', () => {
-      const tree = '2,2'
+      const tree = [2, 2]
       const forest = [[0, 0], [0, 2], [0, 4], [2, 0], [2, 2], [2, 4], [4, 0], [4, 2], [4, 4]]
       const result = day3.findSquares(tree, forest)
       assert.strictEqual(result, 1)
