@@ -1,4 +1,4 @@
-// import { treeMap } from './input.js'
+import { treeMap } from './input.js'
 
 export function detectArtificialForest (input) {
   if (!input) throw new Error('Please provide the map')
@@ -15,12 +15,12 @@ export function findSquares (tree, forest) {
   const [x, y] = tree.split(',')
   const rowTrees = forest.filter((elt) => {
     const coords = elt.split(',')
-    return coords[0] === x && coords[1] !== y
+    return coords[0] === x && coords[1] > y
   })
   rowTrees.forEach((tree) => {
     const tree2 = tree.split(',')
-    const tree3 = forest.find((elt) => elt === `${tree2[1]},${y}`)
-    const tree4 = forest.find((elt) => elt === `${tree2[1]},${tree2[1]}`)
+    const tree3 = forest.find((elt) => elt.split(',')[0] > x && elt === `${tree2[1]},${y}`)
+    const tree4 = forest.find((elt) => elt.split(',')[0] > x && elt === `${tree2[1]},${tree2[1]}`)
     if (tree3 && tree4) squareCount++
   })
   return squareCount
@@ -43,4 +43,4 @@ export function getTreeCoords (input) {
   const coords = labeledGrid.flat().filter((elt) => elt).map((elt) => elt.join())
   return coords
 }
-// console.log('Scanning for Artificial Forest:', Day03.detectArtificialForest(treeMap))
+console.log('Scanning for Artificial Forest:', detectArtificialForest(treeMap))
