@@ -9,7 +9,7 @@ export function detectArtificialForest (input) {
 }
 
 export function findGridAlignedSquares (forest, squares) {
-  forest.trees.forEach((tree, i, forest) => {
+  forest.trees.forEach((tree) => {
     const treeSquares = findSquares(tree, forest)
     squares += treeSquares
   })
@@ -18,15 +18,16 @@ export function findGridAlignedSquares (forest, squares) {
 
 export function findSquares (tree1, forest) {
   let squareCount = 0
-  const rowTrees = getRowTrees(tree1, forest)
+  const rowTrees = findSecondTrees(tree1, forest)
   for (let tree2 of rowTrees) {
-    const side = tree2[1] - tree1[1]
-    const tree3 = [tree1[0] + side, tree1[1]]
-    const tree4 = [tree2[0] + side, tree2[1]]
+    const vector = [tree2[0] - tree1[0], tree2[1] - tree1[1]]
+    const perp = [vector[1], -vector[0]]
+    const tree3 = [tree1[0] + perp[0], tree1[1] + perp[1]]
+    const tree4 = [tree2[0] + perp[0], tree2[1] + perp[1]]
     if (
-      forest.find(
+      forest.trees.find(
         (tree) => tree.join() === tree3.join()) &&
-      forest.find(
+      forest.trees.find(
         (tree) => tree.join() === tree4.join())
     ) squareCount++
   }
