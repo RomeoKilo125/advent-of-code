@@ -17,14 +17,38 @@ describe('day 3', () => {
 
   describe('getTreeCoords', () => {
     const input = '#...#\n.....\n.....\n.....\n#...#'
-    it('should return an array', () => {
+    it('should return an object', () => {
       const result = day3.getTreeCoords(input)
-      assert.ok(Array.isArray(result))
+      assert.ok(typeof result === 'object')
     })
-    it('should return an of coordinates', () => {
+    it('should return an array of coordinates', () => {
       const result = day3.getTreeCoords(input)
-      assert.ok(result.every((elt) => /\d+,\d+/.test(elt)))
+      assert.ok(result.trees.every((elt) => /\d+,\d+/.test(elt)))
     })
+    it('should return the correct object (1)', () => {
+      const input = '....#..\n.......\n#......\n.......\n......#\n.......\n..#....'
+      const actual = day3.getTreeCoords(input)
+      const expected = {
+        trees: [[0, 4], [2, 0], [4, 6], [6, 2]],
+        rowLength: 7
+      }
+
+      assert.strictEqual(JSON.stringify(actual), JSON.stringify(expected))
+    })
+    it('should return the correct object (2)', () => {
+      const input = '#..#..#\n.......\n.......\n#..#..#\n.......\n.......\n#..#..#'
+      const expected = {
+        trees: [
+          [0, 0], [0, 3], [0, 6],
+          [3, 0], [3, 3], [3, 6],
+          [6, 0], [6, 3], [6, 6]
+        ],
+        rowLength: 7
+      }
+      const actual = day3.getTreeCoords(input)
+      assert.strictEqual(JSON.stringify(actual), JSON.stringify(expected))
+    })
+
   })
 
   describe('findSquares', () => {
@@ -100,6 +124,73 @@ describe('day 3', () => {
       const input = '#####\n#####\n#####\n#####\n#####'
       const result = day3.detectArtificialForest(input)
       assert.strictEqual(result, 30)
+    })
+  })
+
+  describe('distance', () => {
+    it('should return 4', () => {
+      const a = [0, 0]
+      const b = [0, 4]
+      const actual = day3.getDistance(a, b)
+      assert.strictEqual(actual, 4)
+    })
+    it('should return < 4', () => {
+      const a = [0, 1]
+      const b = [1, 3]
+      const actual = day3.getDistance(a, b)
+      assert.ok(actual < 4)
+    })
+  })
+
+  describe('findSecondTree', () => {
+    it('should retun 1,4', () => {
+      const tree = [0, 1]
+      const forest = {
+        trees: [[0, 1], [1, 4], [3, 0], [4, 3]],
+        rowLength: 5
+      }
+      const actual = day3.findSecondTrees(tree, forest)
+      assert.strictEqual(actual.join(), [[1, 4]].join())
+    })
+    it('should retun 2,4', () => {
+      const tree = [0, 2]
+      const forest = {
+        trees: [[0, 2], [2, 0], [2, 4], [4, 2]],
+        rowLength: 5
+      }
+      const actual = day3.findSecondTrees(tree, forest)
+      assert.strictEqual(actual.join(), [[2, 4]].join())
+    })
+    it('should retun 2,4', () => {
+      const tree = [0, 2]
+      const forest = {
+        trees: [[0, 2], [2, 0], [2, 4], [4, 2]],
+        rowLength: 5
+      }
+      const actual = day3.findSecondTrees(tree, forest)
+      assert.strictEqual(actual.join(), [[2, 4]].join())
+    })
+    it('should retun 4,6', () => {
+      const tree = [0, 4]
+      const forest = {
+        trees: [[0, 4], [2, 0], [4, 6], [6, 2]],
+        rowLength: 7
+      }
+      const actual = day3.findSecondTrees(tree, forest)
+      assert.strictEqual(actual.join(), [[4, 6]].join())
+    })
+    it('should retun 0,6 and 3,6', () => {
+      const tree = [0, 3]
+      const forest = {
+        trees: [
+          [0, 0], [0, 3], [0, 6],
+          [3, 0], [3, 3], [3, 6],
+          [6, 0], [6, 3], [6, 6]
+        ],
+        rowLength: 7
+      }
+      const actual = day3.findSecondTrees(tree, forest)
+      assert.strictEqual(actual.join(), [[0, 6], [3, 6]].join())
     })
   })
 })

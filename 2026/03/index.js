@@ -1,15 +1,15 @@
-import { treeMap } from './input.js'
+// import { treeMap } from './input.js'
 
 export function detectArtificialForest (input) {
   if (!input) throw new Error('Please provide the map')
-  const trees = getTreeCoords(input)
+  const forest = getTreeCoords(input)
   let squares = 0
-  squares += findGridAlignedSquares(trees, squares)
+  squares = findGridAlignedSquares(forest, squares)
   return squares
 }
 
-function findGridAlignedSquares (trees, squares) {
-  trees.forEach((tree, i, forest) => {
+export function findGridAlignedSquares (forest, squares) {
+  forest.trees.forEach((tree, i, forest) => {
     const treeSquares = findSquares(tree, forest)
     squares += treeSquares
   })
@@ -33,10 +33,25 @@ export function findSquares (tree1, forest) {
   return squareCount
 }
 
-function getRowTrees (tree, forest) {
+export function getRowTrees (tree, forest) {
   return forest.filter((elt) => {
     return elt[0] === tree[0] && elt[1] > tree[1]
   })
+}
+
+export function findSecondTrees (tree1, forest) {
+  const secondTrees = forest.trees.filter((tree) => {
+    return (
+      tree[0] >= tree1[0] &&
+      tree[1] > tree1[1] &&
+      getDistance(tree, tree1) <= forest.rowLength - 1
+    )
+  })
+  return secondTrees
+}
+
+export function getDistance (a, b) {
+  return Math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2)
 }
 
 export function parseForest (input) {
@@ -46,6 +61,7 @@ export function parseForest (input) {
 
 export function getTreeCoords (input) {
   const grid = parseForest(input)
+  const rowLength = grid[0].length
   const labeledGrid = grid.map((row, i) => {
     const newRow = row.map((space, j) => {
       if (space === '#') return [i, j]
@@ -54,6 +70,6 @@ export function getTreeCoords (input) {
     return newRow
   })
   const coords = labeledGrid.flat().filter((elt) => elt)
-  return coords
+  return { trees: coords, rowLength }
 }
-console.log('Scanning for Artificial Forest:', detectArtificialForest(treeMap))
+// console.log('Scanning for Artificial Forest:', detectArtificialForest(treeMap))
