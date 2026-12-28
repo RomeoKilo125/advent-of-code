@@ -1,4 +1,4 @@
-// import { treeMap } from './input.js'
+import { treeMap } from './input.js'
 
 export function detectArtificialForest (input) {
   if (!input) throw new Error('Please provide the map')
@@ -73,4 +73,4 @@ export function getTreeCoords (input) {
   const coords = labeledGrid.flat().filter((elt) => elt)
   return { trees: coords, rowLength }
 }
-// console.log('Scanning for Artificial Forest:', detectArtificialForest(treeMap))
+console.log('Scanning for Artificial Forest:', detectArtificialForest(treeMap))

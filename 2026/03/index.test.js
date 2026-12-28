@@ -108,15 +108,15 @@ describe('day 3', () => {
       const result = day3.detectArtificialForest(input)
       assert.strictEqual(result, 1)
     })
-    it('should return 1 (hard)', () => {
+    it('should return 5 (hard)', () => {
       const input = '#.###\n.##.#\n##.##\n.#.#.\n.##.#'
       const result = day3.detectArtificialForest(input)
-      assert.strictEqual(result, 1)
+      assert.strictEqual(result, 5)
     })
-    it('should return 5', () => {
+    it('should return 6', () => {
       const input = '#.#.#\n.....\n#.#.#\n.....\n#.#.#'
       const result = day3.detectArtificialForest(input)
-      assert.strictEqual(result, 5)
+      assert.strictEqual(result, 6)
     })
     it('should return 2 (1)', () => {
       const input = '#..#\n.##.\n.##.\n#..#'
@@ -128,15 +128,20 @@ describe('day 3', () => {
       const result = day3.detectArtificialForest(input)
       assert.strictEqual(result, 2)
     })
-    it('should return 2 (3)', () => {
+    it('should return 4', () => {
       const input = '#...#..\n.......\n..#...#\n.......\n#...#..\n.......\n..#...#'
       const result = day3.detectArtificialForest(input)
-      assert.strictEqual(result, 2)
+      assert.strictEqual(result, 4)
     })
-    it('should return 30', () => {
+    it('should return 50', () => {
       const input = '#####\n#####\n#####\n#####\n#####'
       const result = day3.detectArtificialForest(input)
-      assert.strictEqual(result, 30)
+      assert.strictEqual(result, 50)
+    })
+    it('should return 196', () => {
+      const input = '#######\n#######\n#######\n#######\n#######\n#######\n#######'
+      const result = day3.detectArtificialForest(input)
+      assert.strictEqual(result, 196)
     })
   })
 
