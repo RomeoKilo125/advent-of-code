@@ -24,11 +24,10 @@ export function findSquares (tree1, forest) {
     const perp = [vector[1], -vector[0]]
     const tree3 = [tree1[0] + perp[0], tree1[1] + perp[1]]
     const tree4 = [tree2[0] + perp[0], tree2[1] + perp[1]]
+
     if (
-      forest.trees.find(
-        (tree) => tree.join() === tree3.join()) &&
-      forest.trees.find(
-        (tree) => tree.join() === tree4.join())
+      forest.treeSet.has(`${tree3[0]},${tree3[1]}`) &&
+      forest.treeSet.has(`${tree4[0]},${tree4[1]}`)
     ) squareCount++
   }
   return squareCount
@@ -39,14 +38,17 @@ export function findSecondTrees (tree1, forest) {
     return (
       tree[0] >= tree1[0] &&
       tree[1] > tree1[1] &&
-      getDistance(tree, tree1) <= forest.rowLength - 1
+      isWithinDistance(tree, tree1, forest.rowLength - 1)
     )
   })
   return secondTrees
 }
 
-export function getDistance (a, b) {
-  return Math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2)
+export function isWithinDistance (a, b, distance) {
+  const rowDelta = a[0] - b[0]
+  const colDelta = a[1] - b[1]
+
+  return rowDelta ** 2 + colDelta ** 2 <= distance ** 2
 }
 
 export function parseForest (input) {
@@ -64,6 +66,7 @@ export function getTreeCoords (input) {
     return newRow
   })
   const coords = labeledGrid.flat().filter((elt) => elt)
-  return { trees: coords, rowLength }
+  const treeSet = new Set(coords.map((elt) => elt.join()))
+  return { rowLength, trees: coords, treeSet }
 }
 console.log('Scanning for Artificial Forest:', detectArtificialForest(treeMap))

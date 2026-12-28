@@ -29,24 +29,34 @@ describe('day 3', () => {
       const input = '....#..\n.......\n#......\n.......\n......#\n.......\n..#....'
       const actual = day3.getTreeCoords(input)
       const expected = {
+        rowLength: 7,
         trees: [[0, 4], [2, 0], [4, 6], [6, 2]],
-        rowLength: 7
+        treeSet: new Set(['0,4', '2,0', '4,6', '6,2'])
       }
 
-      assert.strictEqual(JSON.stringify(actual), JSON.stringify(expected))
+      assert.strictEqual(actual.rowLength, expected.rowLength)
+      assert.deepStrictEqual(actual.trees, expected.trees)
+      assert.deepStrictEqual(actual.treeSet, expected.treeSet)
     })
     it('should return the correct object (2)', () => {
       const input = '#..#..#\n.......\n.......\n#..#..#\n.......\n.......\n#..#..#'
       const expected = {
+        rowLength: 7,
         trees: [
           [0, 0], [0, 3], [0, 6],
           [3, 0], [3, 3], [3, 6],
           [6, 0], [6, 3], [6, 6]
         ],
-        rowLength: 7
+        treeSet: new Set([
+          '0,0', '0,3', '0,6',
+          '3,0', '3,3', '3,6',
+          '6,0', '6,3', '6,6'
+        ],)
       }
       const actual = day3.getTreeCoords(input)
-      assert.strictEqual(JSON.stringify(actual), JSON.stringify(expected))
+      assert.strictEqual(actual.rowLength, expected.rowLength)
+      assert.deepStrictEqual(actual.trees, expected.trees)
+      assert.deepStrictEqual(actual.treeSet, expected.treeSet)
     })
 
   })
@@ -56,6 +66,7 @@ describe('day 3', () => {
       const tree = [0, 0]
       const forest = {
         trees: [[0, 0], [0, 4], [4, 0], [4, 4]],
+        treeSet: new Set(['0,0', '0,4', '4,0', '4,4']),
         rowLength: 5
       }
       const result = day3.findSquares(tree, forest)
@@ -65,6 +76,7 @@ describe('day 3', () => {
       const tree = [0, 0]
       const forest = {
         trees: [[0, 0], [0, 3], [1, 1], [1, 2], [2, 1], [2, 2], [3, 0], [3, 3]],
+        treeSet: new Set(['0,0', '0,3', '1,1', '1,2', '2,1', '2,2', '3,0', '3,3']),
         rowLength: 4
       }
       const result = day3.findSquares(tree, forest)
@@ -74,6 +86,7 @@ describe('day 3', () => {
       const tree = [2, 2]
       const forest = {
         trees: [[0, 0], [0, 2], [0, 4], [2, 0], [2, 2], [2, 4], [4, 0], [4, 2], [4, 4]],
+        treeSet: new Set(['0,0', '0,2', '0,4', '2,0', '2,2', '2,4', '4,0', '4,2', '4,4']),
         rowLength: 5
       }
       const result = day3.findSquares(tree, forest)
@@ -84,6 +97,7 @@ describe('day 3', () => {
       const tree = [0, 0]
       const forest = {
         trees: [[0, 0], [0, 2], [0, 4], [2, 0], [2, 2], [2, 4], [4, 0], [4, 2], [4, 4]],
+        treeSet: new Set(['0,0', '0,2', '0,4', '2,0', '2,2', '2,4', '4,0', '4,2', '4,4']),
         rowLength: 5
       }
       const result = day3.findSquares(tree, forest)
@@ -149,13 +163,14 @@ describe('day 3', () => {
     it('should return 4', () => {
       const a = [0, 0]
       const b = [0, 4]
-      const actual = day3.getDistance(a, b)
-      assert.strictEqual(actual, 4)
+      const distance = 4
+      const actual = day3.isWithinDistance(a, b, distance)
+      assert.strictEqual(actual, true)
     })
     it('should return < 4', () => {
       const a = [0, 1]
       const b = [1, 3]
-      const actual = day3.getDistance(a, b)
+      const actual = day3.isWithinDistance(a, b)
       assert.ok(actual < 4)
     })
   })
