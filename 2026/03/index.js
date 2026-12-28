@@ -34,12 +34,6 @@ export function findSquares (tree1, forest) {
   return squareCount
 }
 
-export function getRowTrees (tree, forest) {
-  return forest.filter((elt) => {
-    return elt[0] === tree[0] && elt[1] > tree[1]
-  })
-}
-
 export function findSecondTrees (tree1, forest) {
   const secondTrees = forest.trees.filter((tree) => {
     return (
@@ -57,7 +51,6 @@ export function getDistance (a, b) {
 
 export function parseForest (input) {
   return input.split('\n').map((row) => row.split(''))
-
 }
 
 export function getTreeCoords (input) {
