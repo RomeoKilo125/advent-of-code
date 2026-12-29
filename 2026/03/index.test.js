@@ -1,5 +1,6 @@
 import { describe, it } from 'node:test'
 import * as day3 from './index.js'
+import { treeMap } from './input.js'
 import { strict as assert } from 'node:assert'
 
 describe('day 3', () => {
@@ -156,6 +157,9 @@ describe('day 3', () => {
       const input = '#######\n#######\n#######\n#######\n#######\n#######\n#######'
       const result = day3.detectArtificialForest(input)
       assert.strictEqual(result, 196)
+    })
+    it('should return 912', () => {
+      assert.strictEqual(day3.detectArtificialForest(treeMap), 912)
     })
   })
 

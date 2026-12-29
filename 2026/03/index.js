@@ -1,4 +1,3 @@
-import { treeMap } from './input.js'
 
 export function detectArtificialForest (input) {
   if (!input) throw new Error('Please provide the map')
@@ -24,7 +23,6 @@ export function findSquares (tree1, forest) {
     const perp = [vector[1], -vector[0]]
     const tree3 = [tree1[0] + perp[0], tree1[1] + perp[1]]
     const tree4 = [tree2[0] + perp[0], tree2[1] + perp[1]]
-
     if (
       forest.treeSet.has(`${tree3[0]},${tree3[1]}`) &&
       forest.treeSet.has(`${tree4[0]},${tree4[1]}`)
@@ -69,4 +67,3 @@ export function getTreeCoords (input) {
   const treeSet = new Set(coords.map((elt) => elt.join()))
   return { rowLength, trees: coords, treeSet }
 }
-console.log('Scanning for Artificial Forest:', detectArtificialForest(treeMap))
